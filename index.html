@@ -1,689 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GUI & Event Handling Mock Exam</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-
-        .header h1 {
-            font-size: 2em;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            opacity: 0.9;
-            font-size: 1.1em;
-        }
-
-        .progress-bar {
-            background: #f0f0f0;
-            height: 8px;
-            position: relative;
-        }
-
-        .progress-fill {
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            height: 100%;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        .content {
-            padding: 40px;
-        }
-
-        .section-title {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            font-size: 1.2em;
-            font-weight: bold;
-        }
-
-        .question-card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-left: 4px solid #667eea;
-            transition: transform 0.2s ease;
-        }
-
-        .question-card:hover {
-            transform: translateX(5px);
-        }
-
-        .question-number {
-            color: #667eea;
-            font-weight: bold;
-            margin-bottom: 10px;
-            font-size: 0.9em;
-        }
-
-        .question-text {
-            font-size: 1.1em;
-            margin-bottom: 20px;
-            color: #333;
-            font-weight: 500;
-        }
-
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .option {
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 15px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .option:hover {
-            border-color: #667eea;
-            background: #f0f4ff;
-        }
-
-        .option input[type="radio"] {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-        }
-
-        .option.correct {
-            background: #d4edda;
-            border-color: #28a745;
-        }
-
-        .option.incorrect {
-            background: #f8d7da;
-            border-color: #dc3545;
-        }
-
-        .option.disabled {
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-
-        button {
-            padding: 15px 35px;
-            font-size: 1em;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-submit {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-reset {
-            background: #6c757d;
-            color: white;
-        }
-
-        .btn-reset:hover {
-            background: #5a6268;
-            transform: translateY(-2px);
-        }
-
-        .btn-submit:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .results {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-            margin-top: 30px;
-        }
-
-        .results h2 {
-            font-size: 2em;
-            margin-bottom: 20px;
-        }
-
-        .score {
-            font-size: 3em;
-            font-weight: bold;
-            margin: 20px 0;
-        }
-
-        .score-details {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 20px;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .score-item {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 15px 25px;
-            border-radius: 8px;
-            backdrop-filter: blur(10px);
-        }
-
-        .score-item span {
-            display: block;
-            font-size: 2em;
-            font-weight: bold;
-            margin-top: 5px;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .content {
-                padding: 20px;
-            }
-
-            .header h1 {
-                font-size: 1.5em;
-            }
-
-            .question-text {
-                font-size: 1em;
-            }
-
-            button {
-                padding: 12px 25px;
-                font-size: 0.9em;
-            }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Integrative Programming Mock Exam (70 questions)</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:20px; background:#f4f4f4; }
+  h1 { text-align: center; }
+  .question { display: none; background:#fff; padding:15px; margin-top:20px; border-radius:8px; }
+  .question.active { display: block; }
+  h3 { margin-top:0; }
+  label { display:block; margin:8px 0; }
+  #navBtn { padding:10px 20px; cursor:pointer; background:#3399ff; color:#fff; border:none; border-radius:5px; margin-top:20px; }
+  #navBtn:hover { background:#2878c9; }
+  #scoreDiv { display:none; background:#fff; padding:15px; margin-top:20px; border-radius:8px; }
+  .wrong { color:red; }
+  .correct { color:green; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📚 GUI & Event Handling Mock Exam</h1>
-            <p>Test your knowledge on GUI Basics, Layout Managers, and Event Handling</p>
-        </div>
-        
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
 
-        <div class="content" id="examContent">
-            <!-- Questions will be inserted here -->
-        </div>
+<h1>Integrative Programming Mock Exam</h1>
+<div id="quizContainer"></div>
+<div id="scoreDiv"></div>
 
-        <div class="buttons">
-            <button class="btn-submit" id="submitBtn" onclick="submitExam()">Submit Exam</button>
-            <button class="btn-reset" onclick="resetExam()">Reset Exam</button>
-        </div>
+<script>
+// 70 questions drawn from your materials and the extra set you approved.
 
-        <div id="results" class="hidden"></div>
-    </div>
+const questions = [
+  // --- Multithreading fundamentals (15) ---
+  { q: "What is the smallest unit of execution within a process?", options: { a: "Process", b: "Thread", c: "Task", d: "Program" }, ans: "b" },
+  { q: "Parallelism refers to tasks running at the same exact time on multiple CPU cores.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "What common issue arises when multiple threads access shared mutable data without coordination?", options: { a: "Deadlock", b: "Race condition", c: "Starvation", d: "Paging" }, ans: "b" },
+  { q: "Which of the following commonly prevents concurrent access to shared resources?", options: { a: "Recursion", b: "Lock/Mutex", c: "Inlining", d: "Polling" }, ans: "b" },
+  { q: "A thread that never gets CPU time and cannot progress is called:", options: { a: "Blocked", b: "Runnable", c: "Starved/Starvation", d: "New" }, ans: "c" },
+  { q: "Joining a thread means waiting for it to finish before continuing.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Excessive context switching due to too many threads typically improves performance.", options: { a: "True", b: "False" }, ans: "b" },
+  { q: "Thread pools are useful for:", options: { a: "Spawning unlimited threads", b: "Reusing a fixed set of threads for many short tasks", c: "Replacing locks", d: "Preventing deadlocks" }, ans: "b" },
+  { q: "Which problem occurs when two or more threads wait indefinitely for resources held by each other?", options: { a: "Starvation", b: "Race condition", c: "Deadlock", d: "Thrashing" }, ans: "c" },
+  { q: "Minimizing shared mutable state in an API helps reduce concurrency bugs.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Which lifecycle state indicates a thread has finished execution?", options: { a: "Runnable", b: "Blocked", c: "Terminated", d: "New" }, ans: "c" },
+  { q: "Lock acquisition should always be paired with lock release, even if exceptions occur.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "A deadlock can sometimes be avoided by acquiring locks in a consistent global order.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Livelock differs from deadlock because threads are actively changing state but not making progress.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Which is a common technique to coordinate threads for producer/consumer scenarios?", options: { a: "Busy-wait", b: "Condition variables / semaphores", c: "Inlining", d: "Polling file descriptors" }, ans: "b" },
 
-    <script>
-        const questions = [
-            // Section 1: GUI Basics
-            {
-                section: "Section 1: GUI Basics",
-                questions: [
-                    {
-                        q: "What is a Graphical User Interface (GUI)?",
-                        options: ["A text-based interface", "A visual interface for interaction", "A command-line interface", "A network interface"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is the primary advantage of GUI over CLI?",
-                        options: ["Easier to use for programmers", "More intuitive for non-programmers", "Requires more system resources", "Only accessible through text commands"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is an example of an event in event-driven programming?",
-                        options: ["A mouse click", "A system boot", "A function call", "A variable declaration"],
-                        correct: 0
-                    },
-                    {
-                        q: "Which of the following is NOT a type of event?",
-                        options: ["Mouse event", "Keyboard event", "Program startup event", "File input event"],
-                        correct: 3
-                    },
-                    {
-                        q: "Why is event-driven programming important for user interfaces?",
-                        options: ["It prevents the application from responding to user input.", "It allows the application to react dynamically to user actions.", "It requires users to manually manage events.", "It simplifies the interface design process."],
-                        correct: 1
-                    },
-                    {
-                        q: "What is a typical element in a GUI?",
-                        options: ["Commands typed by the user", "Icons, buttons, and menus", "Line numbers in the program", "Program logs"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which GUI design principle focuses on providing feedback to the user?",
-                        options: ["Simplicity", "Consistency", "Feedback", "Memorability"],
-                        correct: 2
-                    },
-                    {
-                        q: "What is the role of a GUI in making technology accessible?",
-                        options: ["To provide a command-line interface", "To require users to memorize complex commands", "To provide a visual and interactive way to use software", "To manage system resources efficiently"],
-                        correct: 2
-                    },
-                    {
-                        q: "What is the main difference between a GUI and a CLI?",
-                        options: ["GUIs use text commands, while CLIs use visual elements", "GUIs are more accessible and intuitive", "GUIs require more technical knowledge than CLIs", "GUIs are used for networking tasks only"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which of the following is an example of event-driven programming?",
-                        options: ["A program that runs from start to finish without interruption", "A program that waits for and reacts to user actions or system events", "A program that runs continuously in the background", "A program that handles only background tasks"],
-                        correct: 1
-                    }
-                ]
-            },
-            // Section 2: Intermediate GUI Programming
-            {
-                section: "Section 2: Intermediate GUI Programming",
-                questions: [
-                    {
-                        q: "Which layout manager divides the screen into five regions: North, South, East, West, and Center?",
-                        options: ["FlowLayout", "BorderLayout", "GridLayout", "CardLayout"],
-                        correct: 1
-                    },
-                    {
-                        q: "What does the GridLayout layout manager do?",
-                        options: ["Arranges components in a single row", "Arranges components in a grid of equal rows and columns", "Distributes components across the screen", "Adds components one after another in a line"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which layout manager arranges components in rows from left to right?",
-                        options: ["BorderLayout", "FlowLayout", "GridLayout", "AbsoluteLayout"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is the primary function of a menu in a GUI?",
-                        options: ["To display images", "To provide dropdown options for navigation", "To display user input", "To manage file input/output"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which of the following is NOT a principle for designing user-friendly interfaces?",
-                        options: ["Usability", "Accessibility", "Complexity", "Inclusivity"],
-                        correct: 2
-                    },
-                    {
-                        q: "What is a toolbar typically used for in a GUI?",
-                        options: ["Displaying menus", "Providing quick access to frequently used actions", "Accepting user input", "Displaying help information"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which of the following is an example of accessibility in a GUI?",
-                        options: ["Using high-contrast colors for easy visibility", "Providing a colorful background for aesthetics", "Using small fonts to save screen space", "Displaying a lot of information at once"],
-                        correct: 0
-                    },
-                    {
-                        q: "Which layout manager is ideal for organizing components into a grid of rows and columns?",
-                        options: ["FlowLayout", "GridLayout", "BorderLayout", "CardLayout"],
-                        correct: 1
-                    },
-                    {
-                        q: "What does the FlowLayout manager do when there is insufficient space for components?",
-                        options: ["It hides some components", "It resizes the components", "It moves components to the next row", "It arranges components in a grid"],
-                        correct: 2
-                    },
-                    {
-                        q: "Why is inclusivity important in GUI design?",
-                        options: ["It allows for better system resource management", "It ensures the interface caters to users from diverse backgrounds", "It increases the speed of the application", "It reduces the complexity of the interface"],
-                        correct: 1
-                    }
-                ]
-            },
-            // Section 3: Event Handling
-            {
-                section: "Section 3: Event Handling",
-                questions: [
-                    {
-                        q: "What is an event source in event handling?",
-                        options: ["The function that processes the event", "The object that generates the event", "The system that triggers the event", "The part of the event object that holds the event data"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which of the following is an example of a user interface event?",
-                        options: ["Mouse hover", "File loading", "Network error", "System shutdown"],
-                        correct: 0
-                    },
-                    {
-                        q: "What is the purpose of event delegation?",
-                        options: ["To handle events for a single element only", "To use one listener for multiple child elements", "To process events synchronously", "To prevent events from propagating"],
-                        correct: 1
-                    },
-                    {
-                        q: "What does the 'bubbling' phase refer to in event propagation?",
-                        options: ["Event travels from outer to inner element", "Event travels from inner to outer element", "Event is blocked at the first element", "Event does not propagate"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which advanced event handling concept helps prevent the UI from freezing during asynchronous tasks?",
-                        options: ["Event Delegation", "Throttling", "Asynchronous Event Handling", "Event Bubbling"],
-                        correct: 2
-                    },
-                    {
-                        q: "What is the purpose of throttling in event handling?",
-                        options: ["To prevent too many events from being triggered", "To run a function at fixed time intervals", "To wait for the user to stop performing the action", "To capture only the first event in a series"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which of the following best describes a custom event in event handling?",
-                        options: ["An event that occurs automatically", "A user-defined event that can be triggered programmatically", "A system error event", "A predefined event in the JavaScript DOM"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is the role of an event listener in event handling?",
-                        options: ["To trigger an event", "To process an event after it occurs", "To prevent the event from propagating", "To create an event object"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which method is commonly used to add an event listener in JavaScript?",
-                        options: ["addListener()", "attachEvent()", "addEventListener()", "onEvent()"],
-                        correct: 2
-                    },
-                    {
-                        q: "What is the effect of using asynchronous event handling with callbacks or promises?",
-                        options: ["It freezes the application", "It processes events one by one", "It prevents UI from freezing during long tasks", "It stops all event propagation"],
-                        correct: 2
-                    },
-                    {
-                        q: "Which of the following is a good practice in event handling?",
-                        options: ["Use event delegation to handle events for multiple child elements", "Use synchronous event handlers for all actions", "Avoid removing unused event listeners", "Handle complex computations inside event handlers"],
-                        correct: 0
-                    },
-                    {
-                        q: "What does the 'capture' phase refer to in event propagation?",
-                        options: ["The event propagates from the inner element to the outer element", "The event travels from the outer element to the inner element", "The event is stopped from propagating", "The event is ignored"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is the role of the event object in event handling?",
-                        options: ["To store the event listener functions", "To hold information about the event, such as the type and target", "To trigger the event when required", "To stop the event from propagating"],
-                        correct: 1
-                    },
-                    {
-                        q: "What does the 'debouncing' technique do in event handling?",
-                        options: ["It limits the number of times a function runs within a certain timeframe", "It ensures an event is triggered immediately", "It executes an event multiple times in quick succession", "It delays the function execution until the user stops interacting"],
-                        correct: 3
-                    },
-                    {
-                        q: "Which of the following is true about asynchronous event handling?",
-                        options: ["It blocks the main thread until the event is processed", "It uses callbacks, promises, or async/await to handle long-running tasks", "It stops events from propagating to other elements", "It only works with mouse events"],
-                        correct: 1
-                    },
-                    {
-                        q: "What does an event listener do when attached to an element?",
-                        options: ["It stores the event source", "It triggers events on the element", "It listens for and processes the events that occur on the element", "It creates new elements dynamically"],
-                        correct: 2
-                    },
-                    {
-                        q: "What is an example of an event type in the DOM?",
-                        options: ["window.load", "file.change", "system.start", "network.connect"],
-                        correct: 0
-                    },
-                    {
-                        q: "What is the primary advantage of using event delegation?",
-                        options: ["It makes code harder to maintain", "It simplifies the handling of events on dynamic elements", "It prevents events from being triggered", "It slows down event processing"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which method is used to remove an event listener in JavaScript?",
-                        options: ["removeListener()", "deleteEventListener()", "removeEventListener()", "stopEvent()"],
-                        correct: 2
-                    },
-                    {
-                        q: "Which of the following is an example of an asynchronous event in a web application?",
-                        options: ["Button click", "Network request completion", "Mouse hover", "Keypress"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is the advantage of using promises in event handling?",
-                        options: ["They block the main thread while the event is being handled", "They simplify handling asynchronous tasks by providing a cleaner syntax", "They prevent event bubbling", "They stop events from propagating"],
-                        correct: 1
-                    },
-                    {
-                        q: "How does event propagation help in managing events?",
-                        options: ["It ensures that events only reach the target element", "It prevents events from being triggered", "It controls the flow of events through multiple elements", "It limits the number of event listeners"],
-                        correct: 2
-                    },
-                    {
-                        q: "Which of the following is NOT a mouse event?",
-                        options: ["click", "mousedown", "keypress", "mousemove"],
-                        correct: 2
-                    },
-                    {
-                        q: "Why is it important to remove unused event listeners?",
-                        options: ["To reduce the application size", "To improve performance and prevent memory leaks", "To prevent event delegation", "To simplify the event handler code"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is the purpose of throttling in event handling?",
-                        options: ["To limit the rate at which an event is processed", "To execute an event handler immediately", "To prevent the UI from freezing", "To stop events from propagating"],
-                        correct: 0
-                    },
-                    {
-                        q: "Which of the following event types is NOT a form event?",
-                        options: ["input", "submit", "change", "mouseup"],
-                        correct: 3
-                    },
-                    {
-                        q: "What is the role of asynchronous event handling in game development?",
-                        options: ["To ensure that the game runs in a synchronous loop", "To handle events such as user input and network requests without freezing the game", "To process all events in the order they occur", "To delay user interactions"],
-                        correct: 1
-                    },
-                    {
-                        q: "Which method is used to prevent the default action of an event?",
-                        options: ["preventDefault()", "stopPropagation()", "cancelEvent()", "blockAction()"],
-                        correct: 0
-                    },
-                    {
-                        q: "What is the primary goal of event handling in web applications?",
-                        options: ["To create static pages", "To make the application responsive to user actions", "To handle background tasks", "To prevent users from interacting with the application"],
-                        correct: 1
-                    },
-                    {
-                        q: "What is the purpose of using async/await in event handling?",
-                        options: ["To simplify handling asynchronous tasks by writing code that looks synchronous", "To block the main thread", "To stop event propagation", "To prevent event bubbling"],
-                        correct: 0
-                    }
-                ]
-            }
-        ];
+  // --- Synchronization & safety (10) ---
+  { q: "Which primitive provides mutual exclusion around a critical section?", options: { a: "Semaphore (binary)", b: "Garbage collector", c: "Scheduler", d: "Allocator" }, ans: "a" },
+  { q: "Atomic operations are indivisible and help avoid race conditions.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Volatile variables alone guarantee atomicity of complex operations like increment.", options: { a: "True", b: "False" }, ans: "b" },
+  { q: "Which technique can reduce lock contention and improve scalability?", options: { a: "Using a single global lock for everything", b: "Fine-grained locking or lock-free algorithms", c: "Adding sleeps", d: "Removing synchronization entirely" }, ans: "b" },
+  { q: "Deadlocks are easier to debug than race conditions.", options: { a: "True", b: "False" }, ans: "b" },
+  { q: "Reentrant locks allow the same thread to acquire the same lock multiple times.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Priority inversion is when a low-priority thread holds a resource needed by a high-priority thread.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Which is a high-level concurrency abstraction that helps coordinate multiple asynchronous operations?", options: { a: "Thread.sleep()", b: "Futures/Promises/Tasks", c: "goto", d: "recursion" }, ans: "b" },
+  { q: "Lock-free algorithms often rely on atomic compare-and-swap (CAS) operations.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Testing concurrent code requires stress testing and tools that can reproduce timing-sensitive bugs.", options: { a: "True", b: "False" }, ans: "a" },
 
-        let userAnswers = {};
-        let submitted = false;
+  // --- GUI multithreading & marshaling (10) ---
+  { q: "Most GUI frameworks enforce that UI updates happen only on a single dedicated UI thread.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Directly updating UI controls from worker/background threads is safe in most frameworks.", options: { a: "True", b: "False" }, ans: "b" },
+  { q: "Which approach is recommended to update UI safely from a background thread?", options: { a: "UI thread marshaling (invoke/post/runLater)", b: "Directly setting control properties", c: "Writing to a file and letting UI read it", d: "Sleeping the UI thread" }, ans: "a" },
+  { q: "In Java Swing, the method to queue a task on the UI thread is:", options: { a: "Platform.runLater()", b: "SwingUtilities.invokeLater()", c: "Thread.invokeUI()", d: "Dispatch.post()" }, ans: "b" },
+  { q: "In WPF (.NET), which object is used to run code on the UI thread?", options: { a: "Dispatcher", b: "Controller", c: "UIRunner", d: "Invoker" }, ans: "a" },
+  { q: "Offloading expensive calculations to worker threads improves UI responsiveness.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Long-running tasks should be split or scheduled to avoid blocking the UI thread.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "A progress indicator updated only on the UI thread should receive marshaled updates from workers.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Race conditions can occur between UI thread and background threads when they share mutable UI state.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Best practice: keep UI thread work minimal and move heavy logic to background threads.", options: { a: "True", b: "False" }, ans: "a" },
 
-        function renderExam() {
-            const content = document.getElementById('examContent');
-            let html = '';
-            let questionNum = 1;
+  // --- Animation fundamentals (15) ---
+  { q: "Keyframes mark specific states or poses at given times in an animation.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Easing functions affect the rate of change over time (acceleration/deceleration).", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Linear interpolation (lerp) produces motion at a constant speed between two values.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Bezier curves are commonly used to define smooth motion paths.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Catmull-Rom splines are useful because they pass through their control points.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Frame rate consistency is important for smooth real-time animation.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Sprite sheets are an efficient way to render 2D animations.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "In procedural animation, motion is computed at runtime rather than authored by keyframes.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Inverse kinematics (IK) computes joint angles for an end effector to reach a target.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Blend trees are used to smoothly transition between different animation clips.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Physics-based animation relies on forces and constraints to increase realism.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Baking animations stores precomputed motion to reduce runtime cost.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Rigging is the process of creating a skeleton for a 3D model.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Skinning binds mesh vertices to skeletal joints so the model deforms with the skeleton.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Unity commonly uses C# scripts to control animation and gameplay behavior.", options: { a: "True", b: "False" }, ans: "a" },
 
-            questions.forEach((section, sectionIdx) => {
-                html += `<div class="section-title">${section.section}</div>`;
-                
-                section.questions.forEach((q, qIdx) => {
-                    const globalIdx = `${sectionIdx}-${qIdx}`;
-                    html += `
-                        <div class="question-card">
-                            <div class="question-number">Question ${questionNum}</div>
-                            <div class="question-text">${q.q}</div>
-                            <div class="options">
-                                ${q.options.map((opt, optIdx) => `
-                                    <label class="option" id="option-${globalIdx}-${optIdx}">
-                                        <input type="radio" name="q${globalIdx}" value="${optIdx}" 
-                                               onchange="selectAnswer('${globalIdx}', ${optIdx})">
-                                        <span>${String.fromCharCode(65 + optIdx)}) ${opt}</span>
-                                    </label>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `;
-                    questionNum++;
-                });
-            });
+  // --- Integration & best practices (5) ---
+  { q: "When heavy animation calculations are needed in a GUI app, perform them on worker threads and post results to the UI thread.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Profiling and limiting expensive work per frame helps maintain steady frame rates in real-time apps.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Using the framework's provided marshaling utilities is recommended rather than custom thread hacks.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "For deterministic animation, prefer fixed timestep updates over variable frame time without compensation.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Keeping UI-thread rendering and input handling lightweight reduces perceived latency.", options: { a: "True", b: "False" }, ans: "a" },
 
-            content.innerHTML = html;
-        }
+  // --- Extra questions to bring total to 70 (20) ---
+  { q: "Which of these reduces shared-state bugs by passing messages rather than sharing memory?", options: { a: "Shared global variables", b: "Message passing / actor model", c: "Busy waiting", d: "Polling" }, ans: "b" },
+  { q: "In event-driven GUIs, the event loop runs on the UI thread and dispatches events to handlers.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Timers used for animation should generally run on the UI thread for rendering updates.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Delta time (time between frames) is used to make animations frame-rate independent.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Smoothing motion by averaging several frames is called temporal filtering.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Deadlock prevention strategies include timeout-based lock attempts and lock ordering.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Thread-safe collections provide built-in synchronization to avoid external locking in many cases.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Easing functions examples include 'ease-in', 'ease-out', and 'ease-in-out'.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Micro-optimizing inner loops of an animation update can significantly help reach target frame rates.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Using double buffering avoids flicker by rendering to an off-screen buffer first.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Watch for UI thread blocking calls like synchronous file I/O or long loops when debugging responsiveness.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "A profiler helps find hotspots in animation or background processing that impact frame rate.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "In many frameworks, a short-lived background task should be run via a task scheduler rather than creating a thread manually.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Reducing allocation churn in per-frame code helps reduce GC pauses in managed environments.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "When sharing data between threads, making data immutable simplifies correctness.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Deadlocks require at least two threads and at least two locks in the general case.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Hardware concurrency (number of CPU cores) limits helpful parallelism for CPU-bound tasks.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Use coalescing of UI updates (batching) to reduce rendering frequency and overhead.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Easing curves can be represented numerically (e.g., cubic Bezier control points) for reproduction.", options: { a: "True", b: "False" }, ans: "a" },
+  { q: "Deterministic replay of animation often requires recording inputs and using fixed timestep updates.", options: { a: "True", b: "False" }, ans: "a" }
+];
 
-        function selectAnswer(questionId, answerIdx) {
-            if (!submitted) {
-                userAnswers[questionId] = answerIdx;
-                updateProgress();
-            }
-        }
+const questionsPerPage = 10;
+let currentPage = 0;
+// Store original indices so answer checking remains correct after shuffle
+let questionsShuffled = [];
 
-        function updateProgress() {
-            const totalQuestions = questions.reduce((sum, section) => sum + section.questions.length, 0);
-            const answered = Object.keys(userAnswers).length;
-            const percentage = (answered / totalQuestions) * 100;
-            document.getElementById('progressFill').style.width = percentage + '%';
-        }
+function init() {
+  // Deep copy with original index
+  questionsShuffled = questions.map((q, idx) => ({ ...q, _orig: idx }));
+  // Shuffle
+  for (let i = questionsShuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questionsShuffled[i], questionsShuffled[j]] = [questionsShuffled[j], questionsShuffled[i]];
+  }
+  loadPage();
+}
 
-        function submitExam() {
-            if (submitted) return;
+function loadPage() {
+  document.getElementById("quizContainer").innerHTML = "";
+  const startIdx = currentPage * questionsPerPage;
+  const pageQuestions = questionsShuffled.slice(startIdx, startIdx + questionsPerPage);
+  for (let i = 0; i < pageQuestions.length; i++) {
+    const item = pageQuestions[i];
+    const origIdx = item._orig; // original index in the questions array
+    const div = document.createElement("div");
+    div.className = "question active";
+    div.id = "question" + origIdx; // use original index for id to align with results
+    const h3 = document.createElement("h3");
+    h3.innerText = item.q; // no question number display
+    div.appendChild(h3);
+    for (const [k, v] of Object.entries(item.options)) {
+      const label = document.createElement("label");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = `q${origIdx}`; // name uses original index
+      radio.value = k;
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(" " + v));
+      div.appendChild(label);
+    }
+    document.getElementById("quizContainer").appendChild(div);
+  }
 
-            const totalQuestions = questions.reduce((sum, section) => sum + section.questions.length, 0);
-            const answered = Object.keys(userAnswers).length;
+  // Bottom Navigation Button
+  const btn = document.createElement("button");
+  btn.id = "navBtn";
+  btn.innerText = (startIdx + questionsPerPage >= questionsShuffled.length) ? "Finish" : "Next";
+  btn.onclick = handleNext;
+  document.getElementById("quizContainer").appendChild(btn);
+}
 
-            if (answered < totalQuestions) {
-                if (!confirm(`You have only answered ${answered} out of ${totalQuestions} questions. Do you want to submit anyway?`)) {
-                    return;
-                }
-            }
+function handleNext() {
+  const startIdx = currentPage * questionsPerPage;
+  const pageQuestions = questionsShuffled.slice(startIdx, startIdx + questionsPerPage);
+  // Ensure all questions on page are answered
+  for (let i = 0; i < pageQuestions.length; i++) {
+    const origIdx = pageQuestions[i]._orig;
+    const div = document.getElementById("question" + origIdx);
+    const checked = div.querySelector("input[type=radio]:checked");
+    if (!checked) {
+      alert("Please answer all questions on this page before proceeding.");
+      return;
+    }
+  }
 
-            submitted = true;
-            let correct = 0;
-            let incorrect = 0;
-            let unanswered = 0;
+  // hide current questions
+  for (let i = 0; i < pageQuestions.length; i++) {
+    const origIdx = pageQuestions[i]._orig;
+    const el = document.getElementById("question" + origIdx);
+    if (el) el.style.display = 'none';
+  }
 
-            questions.forEach((section, sectionIdx) => {
-                section.questions.forEach((q, qIdx) => {
-                    const globalIdx = `${sectionIdx}-${qIdx}`;
-                    const userAnswer = userAnswers[globalIdx];
-                    const correctAnswer = q.correct;
+  if (startIdx + questionsPerPage >= questionsShuffled.length) {
+    showResults();
+  } else {
+    currentPage++;
+    loadPage();
+  }
+}
 
-                    if (userAnswer === undefined) {
-                        unanswered++;
-                    } else if (userAnswer === correctAnswer) {
-                        correct++;
-                        document.getElementById(`option-${globalIdx}-${userAnswer}`).classList.add('correct');
-                    } else {
-                        incorrect++;
-                        document.getElementById(`option-${globalIdx}-${userAnswer}`).classList.add('incorrect');
-                        document.getElementById(`option-${globalIdx}-${correctAnswer}`).classList.add('correct');
-                    }
+function showResults() {
+  let score = 0;
+  let html = "<h2>Your Results</h2><ul>";
+  for (let i = 0; i < questions.length; i++) {
+    const ansInput = document.querySelector(`input[name=q${i}]:checked`);
+    const userAns = ansInput ? ansInput.value : null;
+    const correctAns = questions[i].ans;
+    if (userAns === correctAns) score++;
+    if (userAns === correctAns) {
+      html += `<li>Question: ${questions[i].q} - <span class="correct">Correct</span></li>`;
+    } else {
+      const userText = userAns ? questions[i].options[userAns] : 'No answer';
+      const correctText = questions[i].options[correctAns];
+      html += `<li>Question: ${questions[i].q} - <span class="wrong">Wrong</span> (Your answer: ${userText}, Correct: ${correctText})</li>`;
+    }
+  }
+  html += `</ul><p>Total Score: ${score} / ${questions.length}</p>`;
+  html += `<button onclick="tryAgain()">Try Again</button>`;
+  document.getElementById("quizContainer").innerHTML = "";
+  document.getElementById("scoreDiv").innerHTML = html;
+  document.getElementById("scoreDiv").style.display = "block";
+}
 
-                    // Disable all options
-                    q.options.forEach((opt, optIdx) => {
-                        const optionEl = document.getElementById(`option-${globalIdx}-${optIdx}`);
-                        optionEl.classList.add('disabled');
-                        optionEl.querySelector('input').disabled = true;
-                    });
-                });
-            });
+function tryAgain() {
+  currentPage = 0;
+  document.getElementById("scoreDiv").style.display = "none";
+  init();
+}
 
-            const percentage = ((correct / totalQuestions) * 100).toFixed(1);
-            
-            document.getElementById('results').innerHTML = `
-                <div class="results">
-                    <h2>🎉 Exam Results</h2>
-                    <div class="score">${percentage}%</div>
-                    <p style="font-size: 1.2em; margin-bottom: 10px;">You scored ${correct} out of ${totalQuestions}</p>
-                    <div class="score-details">
-                        <div class="score-item">
-                            <div>✅ Correct</div>
-                            <span>${correct}</span>
-                        </div>
-                        <div class="score-item">
-                            <div>❌ Incorrect</div>
-                            <span>${incorrect}</span>
-                        </div>
-                        <div class="score-item">
-                            <div>⚪ Unanswered</div>
-                            <span>${unanswered}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('results').classList.remove('hidden');
-            document.getElementById('submitBtn').disabled = true;
-            
-            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-        }
+window.onload = () => { init(); }
 
-        function resetExam() {
-            if (confirm('Are you sure you want to reset the exam? All your answers will be lost.')) {
-                userAnswers = {};
-                submitted = false;
-                document.getElementById('submitBtn').disabled = false;
-                document.getElementById('results').classList.add('hidden');
-                document.getElementById('progressFill').style.width = '0%';
-                renderExam();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        // Initialize exam
-        renderExam();
-    </script>
+</script>
 </body>
 </html>
